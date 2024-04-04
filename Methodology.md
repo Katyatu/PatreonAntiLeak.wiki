@@ -1,14 +1,14 @@
-  > "In every chain of reasoning, the evidence of the last conclusion can be no greater than that of the weakest link of the chain, whatever may be the strength of the rest." - Thomas Reid's Essays on the Intellectual Powers of Man, 1786
+> "In every chain of reasoning, the evidence of the last conclusion can be no greater than that of the weakest link of the chain, whatever may be the strength of the rest." - Thomas Reid's Essays on the Intellectual Powers of Man, 1786
 
 Using the concept of "A chain is only as strong as its weakest link", in order to help preserve exclusive access of digital work to authorized users only, one must eliminate as many weak links (vulnerabilities, workarounds, etc.) as possible. In the case of protecting the distribution of digital work, the centuries old "one way in, one way out, the path protected by guards" method would be the best place to start. Naturally, the first thing that came to mind utilizing this approach is...
 
 A bank!
 
 - **Discord** serves as the bank building with guards keeping an eye on activity, granting the ability to allow vault access to authorized customers, and removing anyone who jeopardizes vault security.
-- **MEGA** serves as the vault itself, whose vault keys are rotated automatically under the discretion of the bank manager.
-- **PAL** serves as an automated system of rotating vault keys in a publicly unknown frequency.<br/>(ie. invalidating potentially leaked keys and keeping authorized key holders up-to-date with the latest key)
+- **MEGA** serves as the vault itself.
+- **PAL** serves as an automated system of rotating vault keys under the discretion of the bank manager.<br/>(ie. invalidating potentially leaked keys and keeping authorized key holders up-to-date with the latest key)
 
-Using this methodology, the ability to simply scrape URLs is rendered 99.9% pointless, as whatever the leaker unfairly publishes would be quickly invalidated per the set key rotation period.
+Using this methodology, leaking URLs is rendered largely pointless, as any leaked URLs would be quickly invalidated per the set key rotation period.
 
 So, by rotating keys in a frequent enough manner...
 
