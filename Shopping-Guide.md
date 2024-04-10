@@ -7,7 +7,7 @@ Depending on demand, this tracker shows what websites have the RPi in stock.
 ### RPi Case:
 You have a few options depending on what looks good to you. Obviously, you need only one.  
 
-1. The official RPi case, which is just a simple plastic housing. Heavy load will have the RPi thermal throttle, however, you can buy small heat sinks listed in the [Optional](#heat-sinks) section below, which can help in most scenarios.
+1. The official RPi case, which is just a simple plastic housing. Heavy load will have the RPi thermal throttle, however, you can buy small heat sinks listed in the [Optional](#optional) section below, which can help in most scenarios.
 
     > https://www.raspberrypi.com/products/raspberry-pi-zero-case/
 
