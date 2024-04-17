@@ -4,7 +4,7 @@
 > https://github.com/Katyatu/PatreonAntiLeak/wiki/Shopping-Guide
 
 ### Setting up the software
-> https://github.com/Katyatu/PatreonAntiLeak/wiki/Shopping-Guide
+> https://github.com/Katyatu/PatreonAntiLeak/wiki/Raspberry-Pi-OS-Setup
 
 ## PAL Guides
 
