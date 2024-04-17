@@ -34,7 +34,7 @@ PAL's whole purpose is to automatically expire old MEGA folder share links and g
 ![Choosing the refresh inteval](https://github.com/Katyatu/PatreonAntiLeak/blob/main/.github/resources/wiki/quickstart/5.png)
 
 ### Step 2d: Assign the Discord Webhook Bot dedicated to a specific channel in your server
-This is how PAL publicly manages the MEGA folder share link that your customers will be using to access your files. Go inside your Discord server and grab the webhook bot URL cooresponding to your intended tier level, right-click + paste it in the terminal, then hit enter. PAL will use the given bot URL to make a post in the bot's assigned channel containing a random confirmation number. Simply type that number into PAL and hit enter to confirm ownership.  
+This is how PAL publicly manages the MEGA folder share link that your customers will be using to access your files. Go inside your Discord server and grab the webhook bot URL corresponding to your intended tier level, right-click + paste it in the terminal, then hit enter. PAL will use the given bot URL to make a post in the bot's assigned channel containing a random confirmation number. Simply type that number into PAL and hit enter to confirm ownership.  
 
 > [!TIP]
 > I recommend setting up read-only channels that only the webhook bots can post to. 1 channel w/ 1 bot for every tier level. Make sure to position the channels high up on your server's channel list so it's easy to see and access.  
@@ -51,14 +51,21 @@ A summary of the information you provided is shown, and the instance is saved fo
 ![Instance created](https://github.com/Katyatu/PatreonAntiLeak/blob/main/.github/resources/wiki/quickstart/7.png)
 
 ## Step 3: Re-initialize PAL
-As noted in PAL-manager, if you make any new instances, delete any instances, change any settings, etc., you **HAVE TO** re-initialize PAL in order for the changes to take place. PAL reads settings/instances only once when it starts up, so you have to reboot it for it acknowledge your changes.  
-
 When you're back at the PAL-manager menu, type in `4`, hit enter, and wait until it says its finished.  
+
+> [!IMPORTANT]
+> As noted in PAL-manager, if you make any new instances, delete any instances, change any settings, etc., you **HAVE TO** re-initialize PAL in order for the changes to take place. PAL reads settings/instances only once when it starts up, so you have to reboot it for it acknowledge your changes.   
 
 ![PAL restarted](https://github.com/Katyatu/PatreonAntiLeak/blob/main/.github/resources/wiki/quickstart/8.png)
 
 ## Done!
-After PAL lets you return to the manager, you can then `q`, enter, to exit the manager. Then `exit`, enter, to safely exit the SSH connection. You're good to go!  
+After PAL lets you return to the manager, you can then `q`, enter, to exit the manager (and `exit`, enter, to close the SSH connection).  
 
-> [!TIP]
+Now, go on over to your Discord server and check the channel you assigned to your instance, you should already see a new post by your webhook bot containing the link to the MEGA folder you assigned. This single message will be edited by your webhook bot, as instructed by PAL, replacing the old share link with the newly generated share link, every x hours as you specified. Since the message is being edited instead of deleted/created, you won't have to worry about your Discord server spamming your members with notifications with every new link that is generated. Plus, keeping things discrete helps out in the long run.  
+
+Take note of the current link and check back later after the PAL instance iterates, you'll notice the link is different but still leads to the same MEGA folder! If everything is functioning as it should, you're good to go!  
+
+PAL-manager will always be available if you need to manage instances, employ stronger countermeasures, or manage PAL itself, use it well to protect your work!
+
+> [!NOTE]
 > This is the bare minimum you have to do in order to use PAL. Just make sure you [enabled plug-n-play](https://github.com/Katyatu/PatreonAntiLeak?tab=readme-ov-file#optional-enable-plug-n-play-recommended) so that if you ever reboot the device running PAL, it will start back up automatically without you needing to SSH log into the device to get PAL to start up.
