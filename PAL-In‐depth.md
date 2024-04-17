@@ -1,43 +1,43 @@
-# Scripts
+## Scripts
 
-## PAL-advprot.sh
+### PAL-advprot.sh
 > wip  
 
-## PAL-create.sh
+### PAL-create.sh
 > wip  
 
-## PAL-delete.sh
+### PAL-delete.sh
 > wip  
 
-## PAL-init.sh
+### PAL-init.sh
 > wip  
 
-## PAL-installer.sh
+### PAL-installer.sh
 > wip  
 
-## PAL-instance.sh
+### PAL-instance.sh
 > wip  
 
-## PAL-kill.sh
+### PAL-kill.sh
 > wip  
 
-## PAL-log.sh
+### PAL-log.sh
 > wip  
 
-## PAL-manager.sh
+### PAL-manager.sh
 > wip  
 
-## PAL-uninstaller.sh
+### PAL-uninstaller.sh
 > wip  
 
-## PAL-update.sh
+### PAL-update.sh
 > wip  
 
 
-# Services
+## Services
 
-## MEGAcmd-autostart.service
+### MEGAcmd-autostart.service
 > wip  
 
-## PAL-autostart.service
+### PAL-autostart.service
 > wip  
