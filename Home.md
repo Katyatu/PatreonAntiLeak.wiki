@@ -1,7 +1,17 @@
-Welcome to the PatreonAntiLeak wiki!
+## Environment Setup Guides
 
-This wiki is planned to be populated with in-depth explanations, guides, examples, documentation, etc.
+### Getting the hardware
+> https://github.com/Katyatu/PatreonAntiLeak/wiki/Shopping-Guide
 
-After a baseline version of PAL is released, focus will then be shifted to filling this place up with info.
+### Setting up the software
+> https://github.com/Katyatu/PatreonAntiLeak/wiki/Shopping-Guide
 
-But for now, enjoy the empty space ~
+## PAL Guides
+
+### Quickstart
+> https://github.com/Katyatu/PatreonAntiLeak/wiki/PAL-Quickstart-Guide
+
+## Documentation
+
+### Scripts n Services
+> https://github.com/Katyatu/PatreonAntiLeak/wiki/PAL-In%E2%80%90depth
