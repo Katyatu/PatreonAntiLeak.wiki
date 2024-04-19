@@ -1,3 +1,6 @@
+> [!NOTE]
+> Updated as of PAL v1.1
+
 ## Scripts
 
 ### [PAL-advprot.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-advprot.sh)
