@@ -4,6 +4,7 @@
 > The Advanced Protection script handles the additional methods of bolstering PAL's security efforts.
 > > <details>
 > > <summary>More info...</summary>
+> > 
 > > There are 3 additional means of enhancing security the user can opt-into using:
 > > 1. Separate decryption key from share URL
 > > 2. Add a random offset to all instance wait times
@@ -55,6 +56,7 @@
 > The Instance Creation script guides the user through the process of creating an instance that PAL will run on.  
 > > <details>
 > > <summary>More info...</summary>
+> > 
 > > There are 4 steps to the process of creating an instance:  
 > > 1. Choosing a name for the instance  
 > > 2. Selecting the MEGA folder on your account the instance will manage the share link for  
@@ -102,6 +104,7 @@
 > The Instance Deletion script handles deleting registered instances at the user's discretion.
 > > <details>
 > > <summary>More info...</summary>
+> > 
 > > The process here is straightforward:  
 > >   
 > > 1. PAL looks into the folder where all instances are saved, and displays the names to the user (if none exist, the script ends).
@@ -114,7 +117,10 @@
 > The Initialization script is what (re)boots PAL and launches all registered instances.
 > > <details>
 > > <summary>More info...</summary>
-> > wip
+> > 
+> > This script handles the starting of internal logging, ensuring MEGA is ready, and starting every registered instance it finds.
+> > 
+> > This script is what is called by the PAL-autostart.service on boot, and by PAL-manager if the user requests a manual PAL reboot.
 > > </details>
 
 ### [PAL-installer.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-installer.sh)
