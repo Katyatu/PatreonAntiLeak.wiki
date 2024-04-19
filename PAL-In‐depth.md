@@ -207,7 +207,7 @@
 > > - Check for PAL update (PAL-update)
 > > - Uninstall PAL (PAL-uninstaller)
 > > 
-> > Refer to each cooresponding (PAL-*)'s section for further infomation.
+> > Refer to each corresponding (PAL-*)'s section for further information.
 > > </details>
 
 ### [PAL-uninstaller.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-uninstaller.sh)
@@ -230,7 +230,14 @@
 > The Update script upgrades the local PAL installation via uninstall old version/install new version all while preserving existing instances.
 > > <details>
 > > <summary>More info...</summary>
-> > wip
+> > 
+> > The process follows as such:
+> > 
+> > 1. Fetch the latest version number from this repo, continue if higher than the installed PAL's version
+> > 2. Copy all registered instances to `~/PAL-{randomint}`
+> > 3. Call PAL-uninstaller, continue if uninstall is successful
+> > 4. Fetch and run the latest installer script from this repo, continue is install is successful
+> > 5. Move all `~/PAL-{randomint}` instances back into PAL's saved instances folder
 > > </details>
 
 
