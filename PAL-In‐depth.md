@@ -58,7 +58,49 @@
 > The Instance Creation script guides the user through the process of creating an instance that PAL will run on.  
 > > <details>
 > > <summary>More info...</summary>
-> > wip
+> > 
+> > There are 4 steps to the process of creating an instance:
+> > 1. Choosing a name for the instance
+> > 2. Selecting the MEGA folder on your account the instance will manage the share link for
+> > 3. Picking the number of hours the instance will wait before rotating the share link
+> > 4. Assigning the respective Discord webhook bot that PAL will use to publicly display the current share link
+> > 
+> > ***
+> > 
+> > #### Choosing a name for the instance
+> > 
+> > Valid names consist all of the following:  
+> > 1. Exclusively alphanumeric (a-z,A-Z,0-9)
+> > 2. Must be a name that isn't already used by an existing instance
+> > 3. Must be of reasonable length (ie. not going over the character limit)
+> > 
+> > ***
+> > 
+> > #### Selecting the MEGA folder on your account the instance will manage the share link for
+> > 
+> > Valid MEGA paths are essentially everything but the root of the cloud drive. If the path you choose doesn't exist, it will be created for you.  
+> > 
+> > The use of spaces might confuse MEGAcmd, instead use underscores (_), or use [pascal/camel casing](https://en.wikipedia.org/wiki/Camel_case).  
+> > 
+> > Only use (/) when you want to pick a folder inside of a folder.
+> > 
+> > ***
+> > 
+> > #### Picking the number of hours the instance will wait before rotating the share link
+> > 
+> > The input here must be an integer greater than or equal to 1 (1,2,3,4,...).  
+> > 
+> > There is a hard cap of 100 for error handling reasons. Anything greater than a few hours renders PAL pointless, but if the user wishes to wait that long for whatever reason, by all means.
+> > 
+> > ***
+> > 
+> > #### Assigning the respective Discord webhook bot that PAL will use to publicly display the current share link
+> > 
+> > A valid Discord webhook bot is required in order for PAL to actually deliver on its goal. The process here follows as such:
+> > 1. The user pastes in the copied webhook bot URL from their Discord client.
+> > 2. PAL uses that URL to POST a message through the Discord API, containing a randomly generated code. This serves as both a Discord webhook validity check and as a webhook ownership confirmation. If the API returns a bad message, a new URL is requested.
+> > 3. If the user enters in a code that matches the internally generated code, the provided URL is confirmed. Otherwise, this step starts over.
+> > 
 > > </details>
 
 ### [PAL-delete.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-delete.sh)
