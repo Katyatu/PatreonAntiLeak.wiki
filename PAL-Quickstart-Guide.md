@@ -1,3 +1,6 @@
+> [!NOTE]
+> Updated as of PAL v1.1
+
 > [!IMPORTANT]
 > This guide will assume that:
 > - All [specified requirements](https://github.com/Katyatu/PatreonAntiLeak?tab=readme-ov-file#external-requirements) are met
