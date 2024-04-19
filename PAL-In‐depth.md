@@ -5,7 +5,53 @@
 > The Advanced Protection script handles the additional methods of bolstering PAL's security efforts.
 > > <details>
 > > <summary>More info...</summary>
-> > wip
+> >   
+> > There are 3 additional means of enhancing security the user can opt-into using:
+> > 1. Separate decryption key from share URL
+> > 2. Add a random offset to all instance wait times
+> > 3. Change the decryption key for an instance's folder
+> > 
+> > ***
+> > 
+> > #### Separate decryption key from share URL
+> > 
+> > By default, MEGA share URLs come in the format of: `https://mega.nz/folder/{share uuid}#{decryption key}`
+> > 
+> > With the decryption key included in the URL, the URL is a direct access link. Meaning, a web scraping bot can automatically find the URL, access it, and download all of the contents within, without human intervention.
+> > 
+> > You can add an additional layer of protection against bots by removing the decryption key from the URL, and manually post the key some place else. By doing so, the link will lead to a MEGA page requesting the decryption key in order to gain access, thus requiring human intervention.
+> > 
+> > The MEGA share URL would look like this with the decryption key separate: `https://mega.nz/folder/{share uuid}`
+> > 
+> > Then all you have to do is include the {decryption key} in, for example, a Discord post right above PAL's assigned webhook bot post.
+> > 
+> > By enabling this setting, PAL's registered instances will no longer include the {decryption key} in its webhook bot posts. You will be responsible for making sure your legitimate customers have easy access to it.
+> > 
+> > ***
+> > 
+> > #### Add a random (-15 ≤ x ≤ +15) minute offset to all instance wait periods
+> > 
+> > In theory, it is possible for someone to figure out how long you set your PAL instances to wait before refreshing the share URL, as the wait time you specified is a fixed number. Once someone figures it out, it is possible they could sync up their web scraping bot with your instance's refresh period, dampening your security efforts.
+> > 
+> > This can easily be fixed by incorporating a random offset that either increases or decreases the final time your instances wait before looping. By enabling this setting, a random number (0-900) is chosen, and is either added on to or subtracted from the final wait time. This results in a random (-15 ≤ x ≤ +15) minute offset which randomly changes every time an instance loops, and is different for each running instance.
+> > 
+> > ***
+> > 
+> > #### Change the decryption key for an instance's folder
+> > 
+> > When you create/upload a new file/folder, MEGA generates a unique decryption key to be used by anyone who wants to access it. If you were wanting MEGA to generate a new decryption key, you would need to delete the file/folder, and re-creating/upload it.
+> > 
+> > If you wanted to change the decryption key for one of the folders assigned to one of your PAL instances, you could do so in a very easy way via the following method:
+> > 
+> > 1. Rename the current folder to {original name}-old.  
+> > 2. Create a new folder with the {original name}.  
+> > 3. Move all the files from within the old folder into the new folder.  
+> > 4. Delete the old folder.  
+> > 
+> > By doing this, your instance managed share URLs will now have a new {decryption key} in its URL. If you have enabled the "Separate decryption key from share URL" setting, be sure to update your post that has the key with the new key, otherwise your customers will complain about not having access.
+> > 
+> > Note: Realistically, the way PAL operates renders this function not all that useful. However, if you did manage to catch and ban someone who was leaking your URLs, it wouldn't hurt to refresh the decryption key as it more than likely is floating around in public.
+> >
 > > </details>
 
 ### [PAL-create.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-create.sh)
