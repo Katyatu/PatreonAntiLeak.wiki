@@ -127,7 +127,20 @@
 > The Installer script handles setting up PAL's folder hierarchy, downloading the latest version, moving files where they need to go, and setting up auto start services.
 > > <details>
 > > <summary>More info...</summary>
-> > wip
+> > 
+> > The process follows as such:
+> > 
+> > 1. Check if PAL is already installed, continue if not found.
+> > 2. Check if required dependencies are installed, continue if they are.
+> > 3. Explain to the user what will be installed and where everything will go, continue if user approves.
+> > 4. Go though the process of installing PAL:
+> >     1. Create the PAL home directory inside of ~/.config
+> >     2. Fetch the latest release from this repo and extract it inside of PAL's home
+> >     3. Create the folder hierarchy within PAL's home
+> >     4. Move all of the control scripts into the control folder
+> >     5. Move PAL-manager into the user's ~/bin/
+> >     6. Move the services into the user's local systemd directory
+> >     7. Tell systemd to enable the moved services
 > > </details>
 
 ### [PAL-instance.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-instance.sh)
