@@ -1,11 +1,9 @@
 ## Scripts
 
 ### [PAL-advprot.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-advprot.sh)
-
 > The Advanced Protection script handles the additional methods of bolstering PAL's security efforts.
 > > <details>
 > > <summary>More info...</summary>
-> >   
 > > There are 3 additional means of enhancing security the user can opt-into using:
 > > 1. Separate decryption key from share URL
 > > 2. Add a random offset to all instance wait times
@@ -51,19 +49,17 @@
 > > By doing this, your instance managed share URLs will now have a new {decryption key} in its URL. If you have enabled the "Separate decryption key from share URL" setting, be sure to update your post that has the key with the new key, otherwise your customers will complain about not having access.
 > > 
 > > Note: Realistically, the way PAL operates renders this function not all that useful. However, if you did manage to catch and ban someone who was leaking your URLs, it wouldn't hurt to refresh the decryption key as it more than likely is floating around in public.
-> >
 > > </details>
 
 ### [PAL-create.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-create.sh)
 > The Instance Creation script guides the user through the process of creating an instance that PAL will run on.  
 > > <details>
 > > <summary>More info...</summary>
-> > 
-> > There are 4 steps to the process of creating an instance:
-> > 1. Choosing a name for the instance
-> > 2. Selecting the MEGA folder on your account the instance will manage the share link for
-> > 3. Picking the number of hours the instance will wait before rotating the share link
-> > 4. Assigning the respective Discord webhook bot that PAL will use to publicly display the current share link
+> > There are 4 steps to the process of creating an instance:  
+> > 1. Choosing a name for the instance  
+> > 2. Selecting the MEGA folder on your account the instance will manage the share link for  
+> > 3. Picking the number of hours the instance will wait before rotating the share link  
+> > 4. Assigning the respective Discord webhook bot that PAL will use to publicly display the current share link  
 > > 
 > > ***
 > > 
@@ -100,14 +96,18 @@
 > > 1. The user pastes in the copied webhook bot URL from their Discord client.
 > > 2. PAL uses that URL to POST a message through the Discord API, containing a randomly generated code. This serves as both a Discord webhook validity check and as a webhook ownership confirmation. If the API returns a bad message, a new URL is requested.
 > > 3. If the user enters in a code that matches the internally generated code, the provided URL is confirmed. Otherwise, this step starts over.
-> > 
 > > </details>
 
 ### [PAL-delete.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-delete.sh)
 > The Instance Deletion script handles deleting registered instances at the user's discretion.
 > > <details>
 > > <summary>More info...</summary>
-> > wip
+> > The process here is straightforward:  
+> >   
+> > 1. PAL looks into the folder where all instances are saved, and displays the names to the user (if none exist, the script ends).
+> > 2. The user picks a name from the list (non-matching names will repeat this step, 'q' ends the script).
+> > 3. PAL offers a confirmation of deletion.
+> > 4. If approved, PAL deletes the registered instance, and loops back to step 1. If not approved, back to step 1.
 > > </details>
 
 ### [PAL-init.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-init.sh)
