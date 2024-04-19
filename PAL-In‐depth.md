@@ -214,7 +214,16 @@
 > The Uninstaller script handles the complete removal of PAL by essentially undoing everything the installer script did.
 > > <details>
 > > <summary>More info...</summary>
-> > wip
+> > 
+> > The process follows as such:
+> > 
+> > 1. Check if PAL is installed, continue if found.
+> > 2. Explain to the user what will be removed, continue if user approves.
+> > 3. Go though the process of uninstalling PAL:
+> >     1. Tell systemd to disable the services that were installed
+> >     2. Remove the services from `~/.config/systemd/user`
+> >     3. Remove PAL-manager from `~/bin/`
+> >     4. Delete the PAL home directory `~/.config/PAL`
 > > </details>
 
 ### [PAL-update.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-update.sh)
