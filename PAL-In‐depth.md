@@ -57,6 +57,8 @@
 > > <details>
 > > <summary>More info...</summary>
 > > 
+> > All instanced are saved to `~/.config/PAL/instances`.
+> > 
 > > There are 4 steps to the process of creating an instance:  
 > > 1. Choosing a name for the instance  
 > > 2. Selecting the MEGA folder on your account the instance will manage the share link for  
@@ -107,7 +109,7 @@
 > > 
 > > The process here is straightforward:  
 > >   
-> > 1. PAL looks into the folder where all instances are saved, and displays the names to the user (if none exist, the script ends).
+> > 1. PAL looks inside of `~/.config/PAL/instances`, and displays all instance names to the user (if none exist, the script ends).
 > > 2. The user picks a name from the list (non-matching names will repeat this step, 'q' ends the script).
 > > 3. PAL offers a confirmation of deletion.
 > > 4. If approved, PAL deletes the registered instance, and loops back to step 1. If not approved, back to step 1.
@@ -118,7 +120,9 @@
 > > <details>
 > > <summary>More info...</summary>
 > > 
-> > This script handles the starting of internal logging, ensuring MEGA is ready, and starting every registered instance it finds.
+> > This script handles the starting of internal logging, ensuring MEGA is ready, and starting every registered instance it finds. All temporary files/logs are placed inside of `/tmp/PAL`.
+> > 
+> > For each registered instance it starts, the output is saved to a `/tmp/PAL` log, and its PID is saved to `/tmp/PAL/PIDs`.
 > > 
 > > This script is what is called by the PAL-autostart.service on boot, and by PAL-manager if the user requests a manual PAL reboot.
 > > </details>
@@ -134,12 +138,12 @@
 > > 2. Check if required dependencies are installed, continue if they are.
 > > 3. Explain to the user what will be installed and where everything will go, continue if user approves.
 > > 4. Go though the process of installing PAL:
-> >     1. Create the PAL home directory inside of ~/.config
+> >     1. Create the PAL home directory `~/.config/PAL`
 > >     2. Fetch the latest release from this repo and extract it inside of PAL's home
 > >     3. Create the folder hierarchy within PAL's home
-> >     4. Move all of the control scripts into the control folder
-> >     5. Move PAL-manager into the user's ~/bin/
-> >     6. Move the services into the user's local systemd directory
+> >     4. Move all of the control scripts into `./control`
+> >     5. Move PAL-manager into `~/bin/`
+> >     6. Move the services into `~/.config/systemd/user`
 > >     7. Tell systemd to enable the moved services
 > > </details>
 
@@ -151,7 +155,7 @@
 > > Each PAL-instance is started with parameters passed by PAL-init, who read in the configuration of all registered instances created by PAL-create. Once loaded, the instance loop runs as such:
 > > 
 > > 1. Using MEGAcmd, if the assigned MEGA folder has an existing share link, delete it.
-> > 2. Using the assigned Discord webhook bot, if the webhook bot was previously ran, re-use the saved Discord messageID. If there was a saved messageID, but the message no longer exists, create a new message (Discord API POST call) and save that messageID. Otherwise, create a new message (Discord API POST call) and save that messageID.
+> > 2. Using the assigned Discord webhook bot, if the webhook bot was previously ran, re-use the saved Discord messageID (found in `./instances/messageIDs`). If there was a saved messageID, but the message no longer exists, create a new message (Discord API POST call) and save that messageID. Otherwise, create a new message (Discord API POST call) and save that messageID.
 > > 3. If the user has enabled the 'Random Interval' advanced protection setting, generate the random number and save it.
 > > 4. Using MEGAcmd, create a new MEGA share link for the instance assigned folder and save the returned URL.
 > > 5. Extract the base share URL and decryption key from the returned URL.
@@ -165,7 +169,8 @@
 > The Kill script handles the termination of all running instances and de-inits PAL.
 > > <details>
 > > <summary>More info...</summary>
-> > wip
+> > 
+> > Pretty self-explanatory. It looks inside of `/tmp/PAL/PIDs`, reads off every filename, and performs a SIGTERM on each PID.
 > > </details>
 
 ### [PAL-log.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-log.sh)
