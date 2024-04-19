@@ -12,7 +12,7 @@
 > > 
 > > ***
 > > 
-> > #### Separate decryption key from share URL
+> > **Separate decryption key from share URL**
 > > 
 > > By default, MEGA share URLs come in the format of: `https://mega.nz/folder/{share uuid}#{decryption key}`
 > > 
@@ -28,7 +28,7 @@
 > > 
 > > ***
 > > 
-> > #### Add a random (-15 ≤ x ≤ +15) minute offset to all instance wait periods
+> > **Add a random (-15 ≤ x ≤ +15) minute offset to all instance wait periods**
 > > 
 > > In theory, it is possible for someone to figure out how long you set your PAL instances to wait before refreshing the share URL, as the wait time you specified is a fixed number. Once someone figures it out, it is possible they could sync up their web scraping bot with your instance's refresh period, dampening your security efforts.
 > > 
@@ -36,7 +36,7 @@
 > > 
 > > ***
 > > 
-> > #### Change the decryption key for an instance's folder
+> > **Change the decryption key for an instance's folder**
 > > 
 > > When you create/upload a new file/folder, MEGA generates a unique decryption key to be used by anyone who wants to access it. If you were wanting MEGA to generate a new decryption key, you would need to delete the file/folder, and re-creating/upload it.
 > > 
@@ -65,7 +65,7 @@
 > > 
 > > ***
 > > 
-> > #### Choosing a name for the instance
+> > **Choosing a name for the instance**
 > > 
 > > Valid names consist all of the following:  
 > > 1. Exclusively alphanumeric (a-z,A-Z,0-9)
@@ -74,7 +74,7 @@
 > > 
 > > ***
 > > 
-> > #### Selecting the MEGA folder on your account the instance will manage the share link for
+> > **Selecting the MEGA folder on your account the instance will manage the share link for**
 > > 
 > > Valid MEGA paths are essentially everything but the root of the cloud drive. If the path you choose doesn't exist, it will be created for you.  
 > > 
@@ -84,7 +84,7 @@
 > > 
 > > ***
 > > 
-> > #### Picking the number of hours the instance will wait before rotating the share link
+> > **Picking the number of hours the instance will wait before rotating the share link**
 > > 
 > > The input here must be an integer greater than or equal to 1 (1,2,3,4,...).  
 > > 
@@ -92,7 +92,7 @@
 > > 
 > > ***
 > > 
-> > #### Assigning the respective Discord webhook bot that PAL will use to publicly display the current share link
+> > **Assigning the respective Discord webhook bot that PAL will use to publicly display the current share link**
 > > 
 > > A valid Discord webhook bot is required in order for PAL to actually deliver on its goal. The process here follows as such:
 > > 1. The user pastes in the copied webhook bot URL from their Discord client.
