@@ -170,21 +170,44 @@
 > > <details>
 > > <summary>More info...</summary>
 > > 
-> > Pretty self-explanatory. It looks inside of `/tmp/PAL/PIDs`, reads off every filename, and performs a SIGTERM on each PID.
+> > Pretty self-explanatory. This script looks inside of `/tmp/PAL/PIDs`, reads off every filename, and performs a SIGTERM on each PID. Afterwards, `/tmp/PAL` is deleted and PAL is marked as offline. To start PAL again, either re-init with PAL-manager or reboot the system.
 > > </details>
 
 ### [PAL-log.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-log.sh)
 > The Log script gives the user easy access to the logs of each running instance.
 > > <details>
 > > <summary>More info...</summary>
-> > wip
+> > 
+> > This script looks inside of `/tmp/PAL` for any instance logs, displays the available logs to the user, and displays the log the user chooses.  
+> > 
+> > Here you will be able to find the instance's:  
+> > 1. Current share URL
+> > 2. Current share URL's decryption key
+> > 3. Current share URL expiration timestamp (ie. when the instance loops)
+> > 4. Targeted Discord messageID the instance uses to deliver the share URL
+> > 
+> > Until PAL is rebooted, these logs will retain the information of all prior iterations.
 > > </details>
 
 ### [PAL-manager.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-manager.sh)
 > The Manager script is the central control hub for PAL. All other scripts are called through this script.
 > > <details>
 > > <summary>More info...</summary>
-> > wip
+> > 
+> > PAL-manager checks to make sure you are logged into MEGAcmd before allowing any further action. It will also give you the status of PAL, whether its online or offline.  
+> > 
+> > The available control options are as follows:
+> > 
+> > - Create an instance (PAL-create)
+> > - Delete an instance (PAL-delete)
+> > - Advanced Protection (PAL-advprot)
+> > - Re-initialize PAL (PAL-init)
+> > - De-initialize PAL (PAL-kill)
+> > - View an instance's log (PAL-log)
+> > - Check for PAL update (PAL-update)
+> > - Uninstall PAL (PAL-uninstaller)
+> > 
+> > Refer to each cooresponding (PAL-*)'s section for further infomation.
 > > </details>
 
 ### [PAL-uninstaller.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-uninstaller.sh)
