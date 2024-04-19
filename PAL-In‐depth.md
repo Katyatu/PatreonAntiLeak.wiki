@@ -236,7 +236,7 @@
 > > 1. Fetch the latest version number from this repo, continue if higher than the installed PAL's version
 > > 2. Copy all registered instances to `~/PAL-{randomint}`
 > > 3. Call PAL-uninstaller, continue if uninstall is successful
-> > 4. Fetch and run the latest installer script from this repo, continue is install is successful
+> > 4. Fetch and run the latest installer script from this repo, continue if install is successful
 > > 5. Move all `~/PAL-{randomint}` instances back into PAL's saved instances folder
 > > </details>
 
@@ -247,12 +247,36 @@
 > The MEGAcmd-autostart service is a helper service that ensures the MEGAcmd server is kept online for PAL to quickly access.  
 > > <details>
 > > <summary>More info...</summary>
-> > wip
+> > 
+> > [Unit]  
+> > Description=Autostart the MEGAcmd server  
+> > Requires=network-online.target  
+> > After=network-online.target # Wait for internet access  
+> > 
+> > [Service]  
+> > Type=simple  
+> > ExecStart=/usr/bin/mega-cmd-server  
+> > Restart=always # Keep the MEGAcmd server running  
+> > 
+> > [Install]  
+> > WantedBy=default.target  
 > > </details>
 
 ### [PAL-autostart.service](https://github.com/Katyatu/PatreonAntiLeak/blob/main/services/PAL-autostart.service)
 > The PAL-autostart service triggers the init script once the system is booted, connected to the internet, and MEGAcmd is online.
 > > <details>
 > > <summary>More info...</summary>
-> > wip
+> > 
+> > [Unit]  
+> > Description=Autostart all registered PAL instances  
+> > Requires=MEGAcmd-autostart.service  
+> > After=MEGAcmd-autostart.service # Wait for the MEGAcmd server  
+> > 
+> > [Service]  
+> > Type=oneshot # Run PAL-init once  
+> > ExecStart=/usr/bin/bash -c 'exec $HOME/.config/PAL/control/PAL-init.sh'  
+> > KillMode=process # Keeps instances running after PAL-init completes and exits  
+> > 
+> > [Install]  
+> > WantedBy=default.target
 > > </details>
