@@ -147,7 +147,18 @@
 > The Instance script is essentially what PAL is. With parameters given by the init script, this script handles the routine deleting/generating share links and deleting/posting them through the webhook bot.
 > > <details>
 > > <summary>More info...</summary>
-> > wip
+> > 
+> > Each PAL-instance is started with parameters passed by PAL-init, who read in the configuration of all registered instances created by PAL-create. Once loaded, the instance loop runs as such:
+> > 
+> > 1. Using MEGAcmd, if the assigned MEGA folder has an existing share link, delete it.
+> > 2. Using the assigned Discord webhook bot, if the webhook bot was previously ran, re-use the saved Discord messageID. If there was a saved messageID, but the message no longer exists, create a new message (Discord API POST call) and save that messageID. Otherwise, create a new message (Discord API POST call) and save that messageID.
+> > 3. If the user has enabled the 'Random Interval' advanced protection setting, generate the random number and save it.
+> > 4. Using MEGAcmd, create a new MEGA share link for the instance assigned folder and save the returned URL.
+> > 5. Extract the base share URL and decryption key from the returned URL.
+> > 6. Using the assigned Discord webhook bot, make a PATCH call to the Discord API, pointing to the messageID saved earlier, with the message content being the new share link. If the user has enabled the 'Separate Key' advanced protection setting, exclude the decryption key from the message.
+> > 7. Print to the console all the information saved/generated from the loop.
+> > 8. Sleep for the assigned amount of time (+ the 'Random Interval' offset, if enabled).
+> > 9. Go to step 1.
 > > </details>
 
 ### [PAL-kill.sh](https://github.com/Katyatu/PatreonAntiLeak/blob/main/scripts/PAL-kill.sh)
